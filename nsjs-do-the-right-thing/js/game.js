@@ -53,9 +53,8 @@ export function initGame(canvas) {
     const w = canvas.width;
     const h = canvas.height;
 
-    // background
-    ctx.fillStyle = '#0c0f14';
-    ctx.fillRect(0, 0, w, h);
+    // transparent canvas (background image is behind)
+    ctx.clearRect(0, 0, w, h);
 
     // player
     const px = state.player.x * w;

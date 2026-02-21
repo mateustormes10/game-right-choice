@@ -17,7 +17,12 @@ const DICT = {
     'menu.musicOff': 'Off',
     'menu.volume': 'Volume',
     'menu.achievements': 'Achievements (Endings)',
-    'menu.hint': 'Movement: WASD / Arrows',
+
+    'pause.title': 'Paused',
+    'pause.subtitle': 'Game is paused.',
+    'pause.continue': 'Continue',
+    'pause.menu': 'Back to Menu',
+    'pause.restart': 'Restart Questions',
 
     'credits.title': 'Credits',
     'credits.dev': 'Developer:',
@@ -59,7 +64,12 @@ const DICT = {
     'menu.musicOff': 'Desactivada',
     'menu.volume': 'Volumen',
     'menu.achievements': 'Logros (Finales)',
-    'menu.hint': 'Movimiento: WASD / Flechas',
+
+    'pause.title': 'Pausado',
+    'pause.subtitle': 'El juego está en pausa.',
+    'pause.continue': 'Continuar',
+    'pause.menu': 'Volver al menú',
+    'pause.restart': 'Reiniciar preguntas',
 
     'credits.title': 'Créditos',
     'credits.dev': 'Desarrollador:',
@@ -101,7 +111,12 @@ const DICT = {
     'menu.musicOff': 'Desligada',
     'menu.volume': 'Volume',
     'menu.achievements': 'Achievements (Finais)',
-    'menu.hint': 'Movimento: WASD / Setas',
+
+    'pause.title': 'Pausado',
+    'pause.subtitle': 'O jogo está pausado.',
+    'pause.continue': 'Continuar',
+    'pause.menu': 'Voltar ao menu',
+    'pause.restart': 'Reiniciar perguntas',
 
     'credits.title': 'Créditos',
     'credits.dev': 'Desenvolvedor:',

@@ -46,6 +46,11 @@ export function initUI() {
   dom.creditsScreen = document.getElementById('creditsScreen');
   dom.creditsBackBtn = document.getElementById('creditsBackBtn');
 
+  dom.pauseScreen = document.getElementById('pauseScreen');
+  dom.pauseContinueBtn = document.getElementById('pauseContinueBtn');
+  dom.pauseMenuBtn = document.getElementById('pauseMenuBtn');
+  dom.pauseRestartBtn = document.getElementById('pauseRestartBtn');
+
   dom.endScreen = document.getElementById('endScreen');
   dom.endTitle = document.getElementById('endTitle');
   dom.endText = document.getElementById('endText');
@@ -84,6 +89,22 @@ export function onCreditsBack(handler) {
 
 export function showCredits(show) {
   dom.creditsScreen?.classList.toggle('hidden', !show);
+}
+
+export function showPause(show) {
+  dom.pauseScreen?.classList.toggle('hidden', !show);
+}
+
+export function onPauseContinue(handler) {
+  dom.pauseContinueBtn?.addEventListener('click', handler);
+}
+
+export function onPauseMenu(handler) {
+  dom.pauseMenuBtn?.addEventListener('click', handler);
+}
+
+export function onPauseRestart(handler) {
+  dom.pauseRestartBtn?.addEventListener('click', handler);
 }
 
 export function onToggleMusic(handler) {

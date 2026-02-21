@@ -12,7 +12,7 @@
 </head>
 <body>
   <div id="game" data-scene="start">
-    <canvas id="gameCanvas" width="960" height="540" aria-label="Game canvas"></canvas>
+    <canvas id="gameCanvas" width="1000" height="800" aria-label="Game canvas"></canvas>
 
     <div id="hud" aria-label="HUD">
       <div class="hud-item"><span class="hud-label" data-i18n="hud.health">Health</span><span id="health" class="hud-value"></span></div>
@@ -65,7 +65,6 @@
           <p class="menu-title" data-i18n="menu.achievements">Achievements (Endings)</p>
           <ul id="achievementsList" class="achievements" aria-label="Endings achievements"></ul>
         </div>
-        <p class="hint" data-i18n="menu.hint">Movement: WASD / Arrows</p>
       </div>
     </div>
 
@@ -81,6 +80,18 @@
           <a class="link" href="https://itch.io/jam/nsjs-os-feb-2026" target="_blank" rel="noreferrer">NSJS OS Feb 2026</a>
         </p>
         <button id="creditsBackBtn" class="btn" type="button" data-i18n="credits.back">Back</button>
+      </div>
+    </div>
+
+    <div id="pauseScreen" class="overlay hidden" role="dialog" aria-label="Pause">
+      <div class="panel">
+        <h2 class="title" data-i18n="pause.title">Paused</h2>
+        <p class="subtitle" data-i18n="pause.subtitle">Game is paused.</p>
+        <div class="choices">
+          <button id="pauseContinueBtn" class="btn primary" type="button" data-i18n="pause.continue">Continue</button>
+          <button id="pauseMenuBtn" class="btn" type="button" data-i18n="pause.menu">Back to Menu</button>
+          <button id="pauseRestartBtn" class="btn" type="button" data-i18n="pause.restart">Restart Questions</button>
+        </div>
       </div>
     </div>
 

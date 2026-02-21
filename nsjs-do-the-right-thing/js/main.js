@@ -27,6 +27,10 @@ import {
   onCredits,
   onCreditsBack,
   showCredits,
+  showPause,
+  onPauseContinue,
+  onPauseMenu,
+  onPauseRestart,
   onToggleMusic,
   onVolumeChange,
   setMusicUI,
@@ -41,6 +45,7 @@ import { initGame } from './game.js';
 import { initAudio, unlockAudio, setEnabled as setMusicEnabled, setVolume as setMusicVolume, getAudioState } from './audioManager.js';
 import { getCookieJSON, setCookieJSON } from './utils.js';
 import { initI18n, getLang, setLang, t, applyI18nToDocument, localizeEvent } from './i18n.js';
+import { setBackground, backgroundForMorality, backgroundForReputation } from './backgroundManager.js';
 
 initUI();
 const canvas = document.getElementById('gameCanvas');
@@ -50,6 +55,8 @@ let eventsLoaded = false;
 let inEvent = false;
 let currentEventRaw = null;
 let currentChoiceHandler = null;
+let pauseOpen = false;
+let pausedFromEvent = false;
 
 const ACH_COOKIE = 'right-choice.achievements.v1';
 const ENDINGS = [
@@ -94,6 +101,18 @@ function refreshStaticText() {
   renderAchievementsMenu();
 }
 
+function setDefaultBackground() {
+  setBackground('default');
+}
+
+function setBackgroundFromMoralityDelta(karmaDelta) {
+  setBackground(backgroundForMorality(karmaDelta));
+}
+
+function setBackgroundFromReputation() {
+  setBackground(backgroundForReputation(player.reputation));
+}
+
 function endingCopy(ending) {
   if (ending === 'good') return { title: t('ending.good.title'), text: t('ending.good.text') };
   if (ending === 'bad') return { title: t('ending.bad.title'), text: t('ending.bad.text') };
@@ -118,6 +137,7 @@ function showNextEvent() {
     pauseForOverlay();
     currentEventRaw = null;
     currentChoiceHandler = null;
+    setBackgroundFromReputation();
     if (status.kind === 'ending' && status.ending) {
       unlockEndingAchievement(status.ending);
     }
@@ -139,6 +159,9 @@ function showNextEvent() {
   const localized = localizeEvent(evt);
   currentEventRaw = evt;
   currentChoiceHandler = (choice) => {
+    const karmaDelta = choice?.effects?.karma ?? 0;
+    setBackgroundFromMoralityDelta(karmaDelta);
+
     const changed = applyEffects(choice.effects || {});
     renderHUD(player);
     renderEffectsFeedback(changed);
@@ -172,6 +195,8 @@ async function ensureEventsLoaded() {
 
 async function startOrContinue() {
   showEnd(false);
+  showCredits(false);
+  showPause(false);
 
   await unlockAudio();
 
@@ -186,6 +211,9 @@ async function startOrContinue() {
   showStart(false);
   setScene('play');
 
+  // entering gameplay uses default background until a choice changes it
+  setDefaultBackground();
+
   game.start();
   showNextEvent();
 }
@@ -199,9 +227,67 @@ function restart() {
   showEventBox(false);
   showStart(true);
   showCredits(false);
+  showPause(false);
   setScene('start');
   setStartLabel(t('menu.start'));
+  setDefaultBackground();
   renderAchievementsMenu();
+}
+
+function openPause() {
+  if (pauseOpen) return;
+  pauseOpen = true;
+  pausedFromEvent = inEvent;
+  game.setPaused(true);
+  showEventBox(false);
+  showPause(true);
+  setScene('pause');
+}
+
+function closePause() {
+  if (!pauseOpen) return;
+  pauseOpen = false;
+  showPause(false);
+
+  if (pausedFromEvent) {
+    // return to decision state
+    setPausedForEvent(true);
+    setScene('play');
+  } else {
+    game.setPaused(false);
+    setScene('play');
+  }
+}
+
+function backToMenuFromPause() {
+  pauseOpen = false;
+  showPause(false);
+  showEnd(false);
+  showCredits(false);
+  showEventBox(false);
+  game.setPaused(true);
+  game.stop();
+
+  showStart(true);
+  setScene('start');
+  setStartLabel(hasSave() ? t('menu.continue') : t('menu.start'));
+  setDefaultBackground();
+}
+
+function restartQuestionsFromPause() {
+  pauseOpen = false;
+  showPause(false);
+  clearSave();
+  resetState();
+  renderHUD(player);
+  showEnd(false);
+  showCredits(false);
+  showStart(false);
+  showEventBox(false);
+  setScene('play');
+  setDefaultBackground();
+  game.start();
+  showNextEvent();
 }
 
 (async function boot() {
@@ -216,6 +302,10 @@ function restart() {
   renderHUD(player);
   showStart(true);
   showEnd(false);
+  showCredits(false);
+  showPause(false);
+
+  setDefaultBackground();
 
   // Audio prefs first (so refreshStaticText uses the right state)
   const audioPrefs = initAudio();
@@ -253,13 +343,49 @@ function restart() {
   onCredits(() => {
     showCredits(true);
     showStart(false);
+    setDefaultBackground();
     setScene('credits');
   });
   onCreditsBack(() => {
     showCredits(false);
     showStart(true);
+    setDefaultBackground();
     setScene('start');
   });
+
+  // Pause menu actions
+  onPauseContinue(() => {
+    closePause();
+  });
+  onPauseMenu(() => {
+    backToMenuFromPause();
+  });
+  onPauseRestart(() => {
+    restartQuestionsFromPause();
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+
+    // If credits open, Esc acts like back
+    const creditsVisible = !document.getElementById('creditsScreen')?.classList.contains('hidden');
+    if (creditsVisible) {
+      showCredits(false);
+      showStart(true);
+      setDefaultBackground();
+      setScene('start');
+      return;
+    }
+
+    // If we're on start screen or end screen, ignore
+    const startVisible = !document.getElementById('startScreen')?.classList.contains('hidden');
+    const endVisible = !document.getElementById('endScreen')?.classList.contains('hidden');
+    if (startVisible || endVisible) return;
+
+    e.preventDefault();
+    if (!pauseOpen) openPause();
+    else closePause();
+  }, { passive: false });
 
   renderAchievementsMenu();
 

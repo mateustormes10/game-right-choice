@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Right Choice</title>
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/ui.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+  <div id="game" data-scene="start">
+    <canvas id="gameCanvas" width="960" height="540" aria-label="Game canvas"></canvas>
+
+    <div id="hud" aria-label="HUD">
+      <div class="hud-item"><span class="hud-label" data-i18n="hud.health">Health</span><span id="health" class="hud-value"></span></div>
+      <div class="hud-item"><span class="hud-label" data-i18n="hud.money">Money</span><span id="money" class="hud-value"></span></div>
+      <div class="hud-item"><span class="hud-label" data-i18n="hud.karma">Karma</span><span id="karma" class="hud-value"></span></div>
+      <div class="hud-item"><span class="hud-label" data-i18n="hud.reputation">Reputation</span><span id="reputation" class="hud-value"></span></div>
+      <div class="hud-item"><span class="hud-label" data-i18n="hud.day">Day</span><span id="day" class="hud-value"></span></div>
+    </div>
+
+    <div id="eventBox" class="panel hidden" role="dialog" aria-live="polite">
+      <p id="eventText" class="event-text"></p>
+      <div id="choices" class="choices" aria-label="Choices"></div>
+    </div>
+
+    <div id="startScreen" class="overlay" role="dialog" aria-label="Start">
+      <div class="panel">
+        <h1 class="title">Right Choice</h1>
+        <p class="subtitle">"Doing the right thing is not always the easy thing."</p>
+        <div class="menu-actions">
+          <button id="startBtn" class="btn primary" type="button" data-i18n="menu.start">Start</button>
+          <button id="creditsBtn" class="btn" type="button" data-i18n="menu.credits">Credits</button>
+        </div>
+
+        <div class="menu-section" aria-label="Language settings">
+          <div class="menu-row">
+            <label class="menu-label" for="languageSelect" data-i18n="menu.language">Language</label>
+            <select id="languageSelect" class="select" aria-label="Language">
+              <option value="en">English</option>
+              <option value="es">Español</option>
+              <option value="pt">Português</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="menu-section" aria-label="Audio settings">
+          <div class="menu-row">
+            <span class="menu-label" data-i18n="menu.music">Music</span>
+            <button id="musicToggle" class="btn" type="button" aria-pressed="false" data-i18n="menu.musicOff">Off</button>
+          </div>
+          <div class="menu-row">
+            <label class="menu-label" for="volumeSlider" data-i18n="menu.volume">Volume</label>
+            <div class="volume">
+              <input id="volumeSlider" class="slider" type="range" min="0" max="100" value="35" />
+              <span id="volumeValue" class="volume-value">35%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-section" aria-label="Achievements">
+          <p class="menu-title" data-i18n="menu.achievements">Achievements (Endings)</p>
+          <ul id="achievementsList" class="achievements" aria-label="Endings achievements"></ul>
+        </div>
+        <p class="hint" data-i18n="menu.hint">Movement: WASD / Arrows</p>
+      </div>
+    </div>
+
+    <div id="creditsScreen" class="overlay hidden" role="dialog" aria-label="Credits">
+      <div class="panel">
+        <h2 class="title" data-i18n="credits.title">Credits</h2>
+        <p class="subtitle">
+          <span data-i18n="credits.dev">Developer:</span>
+          <a class="link" href="https://www.linkedin.com/in/mateus-tormes-gervazioni/" target="_blank" rel="noreferrer">Mateus Tormes Gervazioni</a>
+        </p>
+        <p class="subtitle">
+          <span data-i18n="credits.jam">Game Jam:</span>
+          <a class="link" href="https://itch.io/jam/nsjs-os-feb-2026" target="_blank" rel="noreferrer">NSJS OS Feb 2026</a>
+        </p>
+        <button id="creditsBackBtn" class="btn" type="button" data-i18n="credits.back">Back</button>
+      </div>
+    </div>
+
+    <div id="endScreen" class="overlay hidden" role="dialog" aria-label="End">
+      <div class="panel">
+        <h2 id="endTitle" class="title"></h2>
+        <p id="endText" class="subtitle"></p>
+        <button id="restartBtn" class="btn" type="button" data-i18n="end.restart">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

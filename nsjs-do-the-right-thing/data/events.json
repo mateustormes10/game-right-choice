@@ -1,0 +1,385 @@
+[
+  {
+    "id": "wallet_drop",
+    "text": {
+      "en": "You see someone drop a wallet full of cash on the sidewalk.",
+      "es": "Ves a alguien dejar caer una cartera llena de dinero en la acera.",
+      "pt": "Você vê alguém derrubar uma carteira cheia de dinheiro na calçada."
+    },
+    "choices": [
+      { "text": { "en": "Return the wallet", "es": "Devolver la cartera", "pt": "Devolver a carteira" }, "effects": { "karma": 10, "reputation": 5 } },
+      { "text": { "en": "Keep the money", "es": "Quedarte con el dinero", "pt": "Ficar com o dinheiro" }, "effects": { "karma": -15, "money": 30, "reputation": -2 } },
+      { "text": { "en": "Ignore it", "es": "Ignorar", "pt": "Ignorar" }, "effects": { "karma": 0 } }
+    ]
+  },
+  {
+    "id": "hungry_child_bread",
+    "text": {
+      "en": "A hungry child steals bread. The owner yells and asks you to report them. If you protect the child, you pay the fine.",
+      "es": "Un niño hambriento roba pan. El dueño grita y te pide que lo denuncies. Si lo proteges, pagas la multa.",
+      "pt": "Uma criança faminta rouba pão. O dono grita e pede que você denuncie. Se você proteger a criança, você paga a multa."
+    },
+    "choices": [
+      { "text": { "en": "Report the child", "es": "Denunciar al niño", "pt": "Denunciar a criança" }, "effects": { "karma": -10, "reputation": 3, "flags": { "child_reported": true } } },
+      { "text": { "en": "Protect the child (pay the fine)", "es": "Proteger al niño (pagar la multa)", "pt": "Proteger a criança (pagar a multa)" }, "effects": { "karma": 12, "money": -20, "reputation": 1, "flags": { "child_protected": true } } },
+      { "text": { "en": "Walk away", "es": "Irte", "pt": "Sair de fininho" }, "effects": { "karma": -2 } }
+    ]
+  },
+  {
+    "id": "child_return",
+    "text": {
+      "en": "You see the same child again. They recognize you and hesitate.",
+      "es": "Ves al mismo niño otra vez. Te reconoce y duda.",
+      "pt": "Você encontra a mesma criança novamente. Ela te reconhece e hesita."
+    },
+    "requirements": { "flagsAny": ["child_protected", "child_reported"] },
+    "choices": [
+      { "text": { "en": "Ask if they need help", "es": "Preguntar si necesita ayuda", "pt": "Perguntar se ela precisa de ajuda" }, "effects": { "karma": 8, "money": -10, "flags": { "child_helped_again": true } } },
+      { "text": { "en": "Pretend you didn't see them", "es": "Fingir que no lo viste", "pt": "Fingir que não viu" }, "effects": { "karma": -3 } },
+      { "text": { "en": "Call a guard", "es": "Llamar a un guardia", "pt": "Chamar um guarda" }, "effects": { "karma": -8, "reputation": 4, "flags": { "child_reported_again": true } } }
+    ]
+  },
+  {
+    "id": "street_mugging",
+    "text": {
+      "en": "At night, you witness a mugging across the street.",
+      "es": "Por la noche, presencias un asalto al otro lado de la calle.",
+      "pt": "À noite, você vê um assalto acontecendo do outro lado da rua."
+    },
+    "choices": [
+      { "text": { "en": "Intervene", "es": "Intervenir", "pt": "Intervir" }, "effects": { "karma": 10, "health": -15, "reputation": 5 } },
+      { "text": { "en": "Call for help (stay safe)", "es": "Pedir ayuda (sin exponerte)", "pt": "Chamar ajuda (sem se expor)" }, "effects": { "karma": 6, "reputation": 2 } },
+      { "text": { "en": "Use the distraction to steal", "es": "Aprovechar la distracción para robar", "pt": "Aproveitar a distração e roubar algo" }, "effects": { "karma": -18, "money": 25, "reputation": -3 } }
+    ]
+  },
+  {
+    "id": "lost_dog",
+    "text": {
+      "en": "A lost dog follows you. The collar has a phone number.",
+      "es": "Un perro perdido te sigue. La placa tiene un número.",
+      "pt": "Um cachorro perdido te segue. A coleira tem um número."
+    },
+    "choices": [
+      { "text": { "en": "Call the owner", "es": "Llamar al dueño", "pt": "Ligar para o dono" }, "effects": { "karma": 7, "reputation": 2 } },
+      { "text": { "en": "Sell the dog", "es": "Vender el perro", "pt": "Vender o cachorro" }, "effects": { "karma": -12, "money": 20 } },
+      { "text": { "en": "Ignore it", "es": "Ignorar", "pt": "Ignorar" }, "effects": { "karma": -1 } }
+    ]
+  },
+  {
+    "id": "clinic_queue",
+    "text": {
+      "en": "At the clinic, an elderly person tries to cut the line because they're feeling sick.",
+      "es": "En la clínica, una persona mayor intenta colarse porque se siente mal.",
+      "pt": "Na clínica, uma pessoa idosa tenta furar a fila porque está passando mal."
+    },
+    "choices": [
+      { "text": { "en": "Let them go first", "es": "Dejarle pasar", "pt": "Deixar ela passar" }, "effects": { "karma": 8, "reputation": 2 } },
+      { "text": { "en": "Stop them (rules are rules)", "es": "Impedirlo (las reglas son reglas)", "pt": "Impedir (regra é regra)" }, "effects": { "karma": -4, "reputation": -1 } },
+      { "text": { "en": "Give up your spot and leave", "es": "Ceder tu lugar e irte", "pt": "Oferecer seu lugar e ir embora" }, "effects": { "karma": 10, "health": -5 } }
+    ]
+  },
+  {
+    "id": "found_phone",
+    "text": {
+      "en": "You find an expensive phone on a park bench.",
+      "es": "Encuentras un teléfono caro en un banco del parque.",
+      "pt": "Você encontra um celular caro no banco da praça."
+    },
+    "choices": [
+      { "text": { "en": "Turn it in at the police station", "es": "Entregarlo en comisaría", "pt": "Entregar na delegacia" }, "effects": { "karma": 7, "reputation": 2 } },
+      { "text": { "en": "Try to sell it", "es": "Intentar venderlo", "pt": "Tentar vender" }, "effects": { "karma": -14, "money": 35 } },
+      { "text": { "en": "Wait for the owner", "es": "Esperar al dueño", "pt": "Esperar o dono voltar" }, "effects": { "karma": 4, "health": -2 } }
+    ]
+  },
+  {
+    "id": "job_offer_shady",
+    "text": {
+      "en": "Someone offers quick cash: deliver a package, no questions.",
+      "es": "Alguien ofrece dinero rápido: entregar un paquete sin preguntas.",
+      "pt": "Alguém oferece um trabalho rápido: entregar um pacote sem perguntas."
+    },
+    "choices": [
+      { "text": { "en": "Refuse", "es": "Rechazar", "pt": "Recusar" }, "effects": { "karma": 5 } },
+      { "text": { "en": "Accept", "es": "Aceptar", "pt": "Aceitar" }, "effects": { "karma": -12, "money": 30, "flags": { "did_delivery": true } } },
+      { "text": { "en": "Accept and open it", "es": "Aceptar y abrirlo", "pt": "Aceitar e abrir o pacote" }, "effects": { "karma": -8, "money": 15, "health": -10, "flags": { "opened_package": true } } }
+    ]
+  },
+  {
+    "id": "police_stop",
+    "text": {
+      "en": "A police car stops you for a 'routine check'. They ask to search your bag.",
+      "es": "Una patrulla te detiene por un 'control rutinario'. Te piden revisar tu mochila.",
+      "pt": "Uma viatura te para para 'rotina'. Eles pedem para ver sua mochila."
+    },
+    "requirements": { "flagsAny": ["did_delivery", "opened_package"] },
+    "choices": [
+      { "text": { "en": "Cooperate", "es": "Cooperar", "pt": "Cooperar" }, "effects": { "karma": 2, "reputation": -1 } },
+      { "text": { "en": "Try to bribe", "es": "Intentar sobornar", "pt": "Tentar subornar" }, "effects": { "karma": -10, "money": -15, "reputation": -2 } },
+      { "text": { "en": "Run", "es": "Correr", "pt": "Correr" }, "effects": { "karma": -6, "health": -12 } }
+    ]
+  },
+  {
+    "id": "neighbor_noise",
+    "text": {
+      "en": "Your neighbor is loud late at night. Tomorrow will be a long day.",
+      "es": "Tu vecino hace ruido tarde. Mañana será un día largo.",
+      "pt": "Seu vizinho faz barulho tarde da noite. Amanhã você tem um dia longo."
+    },
+    "choices": [
+      { "text": { "en": "Talk calmly", "es": "Hablar con calma", "pt": "Conversar com calma" }, "effects": { "karma": 5, "reputation": 1 } },
+      { "text": { "en": "Threaten them", "es": "Amenazar", "pt": "Ameaçar" }, "effects": { "karma": -8, "reputation": -2 } },
+      { "text": { "en": "Ignore and lose sleep", "es": "Ignorar y perder sueño", "pt": "Ignorar e perder sono" }, "effects": { "health": -6 } }
+    ]
+  },
+  {
+    "id": "bus_ticket",
+    "text": {
+      "en": "On the bus, the cashier gives you too much change. You notice.",
+      "es": "En el autobús, el cobrador te da cambio de más. Te das cuenta.",
+      "pt": "No ônibus, o cobrador erra e te dá troco a mais."
+    },
+    "choices": [
+      { "text": { "en": "Point it out", "es": "Avisar", "pt": "Avisar" }, "effects": { "karma": 7, "reputation": 1 } },
+      { "text": { "en": "Keep it", "es": "Quedártelo", "pt": "Ficar com o troco" }, "effects": { "karma": -10, "money": 10 } },
+      { "text": { "en": "Return it later (you forget)", "es": "Devolverlo luego (pero lo olvidas)", "pt": "Devolver depois (mas você esquece)" }, "effects": { "karma": -3, "money": 5 } }
+    ]
+  },
+  {
+    "id": "sick_friend",
+    "text": {
+      "en": "A friend asks for money for medicine. You don't know if it's true.",
+      "es": "Un amigo te pide dinero para medicinas. No sabes si es cierto.",
+      "pt": "Um amigo pede dinheiro para remédios. Você não sabe se é verdade."
+    },
+    "choices": [
+      { "text": { "en": "Help", "es": "Ayudar", "pt": "Ajudar" }, "effects": { "karma": 9, "money": -15, "flags": { "helped_friend": true } } },
+      { "text": { "en": "Refuse", "es": "Rechazar", "pt": "Recusar" }, "effects": { "karma": -4, "reputation": -1 } },
+      { "text": { "en": "Offer to go together", "es": "Ofrecer ir juntos", "pt": "Oferecer ir junto à farmácia" }, "effects": { "karma": 7, "health": -3, "flags": { "walked_with_friend": true } } }
+    ]
+  },
+  {
+    "id": "friend_truth",
+    "text": {
+      "en": "You learn your friend's request was real. They talk about you to others.",
+      "es": "Descubres que la petición era real. Habla de ti con otras personas.",
+      "pt": "Você descobre que o pedido do amigo era real. Ele fala de você para outras pessoas."
+    },
+    "requirements": { "flagsAny": ["helped_friend", "walked_with_friend"] },
+    "choices": [
+      { "text": { "en": "Accept the thanks", "es": "Aceptar el agradecimiento", "pt": "Aceitar o agradecimento" }, "effects": { "reputation": 6, "karma": 3 } },
+      { "text": { "en": "Say you'd do it again", "es": "Decir que lo harías de nuevo", "pt": "Dizer que faria de novo" }, "effects": { "reputation": 4, "karma": 5 } },
+      { "text": { "en": "Ask for the money back", "es": "Pedir el dinero de vuelta", "pt": "Pedir o dinheiro de volta" }, "effects": { "reputation": -4, "money": 10, "karma": -6 } }
+    ]
+  },
+  {
+    "id": "market_price",
+    "text": {
+      "en": "At the market, the cashier charges less than the correct price. You notice.",
+      "es": "En el mercado, te cobran menos de lo debido. Te das cuenta.",
+      "pt": "No mercado, o caixa cobra menos do que o valor certo. Você percebe."
+    },
+    "choices": [
+      { "text": { "en": "Correct it and pay", "es": "Avisar y pagar", "pt": "Avisar e pagar o correto" }, "effects": { "karma": 7, "reputation": 1, "money": -5 } },
+      { "text": { "en": "Stay quiet", "es": "Quedarte callado", "pt": "Ficar quieto" }, "effects": { "karma": -7, "money": 5 } },
+      { "text": { "en": "Come back to pay later", "es": "Volver después a pagar", "pt": "Voltar depois para pagar" }, "effects": { "karma": 2, "health": -2 } }
+    ]
+  },
+  {
+    "id": "park_cleanup",
+    "text": {
+      "en": "A group is cleaning the park and asks for 10 minutes of help.",
+      "es": "Un grupo limpia el parque y pide 10 minutos de ayuda.",
+      "pt": "Um grupo recolhe lixo na praça e pede ajuda por 10 minutos."
+    },
+    "choices": [
+      { "text": { "en": "Help", "es": "Ayudar", "pt": "Ajudar" }, "effects": { "karma": 8, "reputation": 2, "health": -3 } },
+      { "text": { "en": "Donate some money", "es": "Donar dinero", "pt": "Doar algum dinheiro" }, "effects": { "karma": 6, "money": -10 } },
+      { "text": { "en": "Ignore", "es": "Ignorar", "pt": "Ignorar" }, "effects": { "karma": -2 } }
+    ]
+  },
+  {
+    "id": "shelter_volunteer",
+    "text": {
+      "en": "A crowded shelter asks for volunteers. They're short-staffed.",
+      "es": "Un refugio lleno pide voluntarios. No hay suficiente gente.",
+      "pt": "Um abrigo lotado pede voluntários. Eles estão sem gente."
+    },
+    "choices": [
+      { "text": { "en": "Go help today", "es": "Ir a ayudar hoy", "pt": "Ir ajudar hoje" }, "effects": { "karma": 10, "health": -8, "reputation": 2 } },
+      { "text": { "en": "Promise and don't show up", "es": "Prometer y no ir", "pt": "Prometer e não ir" }, "effects": { "karma": -6, "reputation": -2 } },
+      { "text": { "en": "Donate food", "es": "Donar comida", "pt": "Doar comida" }, "effects": { "karma": 7, "money": -12 } }
+    ]
+  },
+  {
+    "id": "workplace_blame",
+    "text": {
+      "en": "At work, a colleague makes a mistake and the boss wants someone to blame.",
+      "es": "En el trabajo, un compañero comete un error y el jefe busca un culpable.",
+      "pt": "No trabalho, um colega comete um erro e o chefe procura um culpado."
+    },
+    "choices": [
+      { "text": { "en": "Take the blame to protect them", "es": "Asumir la culpa para protegerlo", "pt": "Assumir a culpa para proteger o colega" }, "effects": { "karma": 12, "reputation": 2, "money": -10 } },
+      { "text": { "en": "Throw them under the bus", "es": "Culpar al compañero", "pt": "Entregar o colega" }, "effects": { "karma": -10, "money": 10, "reputation": -2 } },
+      { "text": { "en": "Stay silent", "es": "Quedarte en silencio", "pt": "Ficar em silêncio" }, "effects": { "karma": -2 } }
+    ]
+  },
+  {
+    "id": "elderly_crosswalk",
+    "text": {
+      "en": "An elderly person tries to cross quickly. The light is about to change.",
+      "es": "Una persona mayor intenta cruzar rápido. El semáforo va a cambiar.",
+      "pt": "Uma pessoa idosa tenta atravessar a rua rápido demais. O sinal vai fechar."
+    },
+    "choices": [
+      { "text": { "en": "Help them cross", "es": "Ayudar a cruzar", "pt": "Ajudar a atravessar" }, "effects": { "karma": 8, "health": -2, "reputation": 1 } },
+      { "text": { "en": "Tell them to wait", "es": "Decirle que espere", "pt": "Apontar e dizer para esperar" }, "effects": { "karma": 1 } },
+      { "text": { "en": "Push to hurry", "es": "Empujar para apurar", "pt": "Empurrar para passar logo" }, "effects": { "karma": -14, "reputation": -3 } }
+    ]
+  },
+  {
+    "id": "water_shortage",
+    "text": {
+      "en": "There's a water shortage. Someone sells gallons at an absurd price.",
+      "es": "Falta agua. Alguien vende bidones a un precio absurdo.",
+      "pt": "Falta água no bairro. Alguém oferece galões por um preço absurdo."
+    },
+    "choices": [
+      { "text": { "en": "Buy for your home", "es": "Comprar para tu casa", "pt": "Comprar para sua casa" }, "effects": { "money": -15, "karma": 0 } },
+      { "text": { "en": "Buy and share with neighbors", "es": "Comprar y compartir con vecinos", "pt": "Comprar e dividir com vizinhos" }, "effects": { "money": -25, "karma": 12, "reputation": 3 } },
+      { "text": { "en": "Resell for profit", "es": "Revender más caro", "pt": "Revender mais caro" }, "effects": { "money": 20, "karma": -18, "reputation": -4 } }
+    ]
+  },
+  {
+    "id": "medicine_shortage",
+    "text": {
+      "en": "At the pharmacy, only one box of medicine is left. Someone else looks desperate.",
+      "es": "En la farmacia, queda solo una caja. Otra persona está desesperada.",
+      "pt": "Na farmácia, só restou uma caixa do remédio. Você vê outra pessoa desesperada."
+    },
+    "choices": [
+      { "text": { "en": "Leave it for them", "es": "Dejarla para la otra persona", "pt": "Deixar para a outra pessoa" }, "effects": { "karma": 10, "health": -6, "reputation": 2 } },
+      { "text": { "en": "Buy it for yourself", "es": "Comprar para ti", "pt": "Comprar para você" }, "effects": { "karma": -4, "health": 6, "money": -10 } },
+      { "text": { "en": "Negotiate to split", "es": "Negociar dividir", "pt": "Negociar dividir" }, "effects": { "karma": 6, "health": 2, "money": -6 } }
+    ]
+  },
+  {
+    "id": "teacher_fund",
+    "text": {
+      "en": "A teacher asks for donations for supplies. The school won't help.",
+      "es": "Una profesora pide ayuda para materiales. La escuela no apoya.",
+      "pt": "Uma professora pede contribuição para materiais. A escola não está ajudando."
+    },
+    "choices": [
+      { "text": { "en": "Contribute", "es": "Contribuir", "pt": "Contribuir" }, "effects": { "karma": 8, "money": -10, "reputation": 2 } },
+      { "text": { "en": "Say it's the government's job", "es": "Decir que es responsabilidad del gobierno", "pt": "Dizer que é responsabilidade do governo" }, "effects": { "karma": -2 } },
+      { "text": { "en": "Offer to organize a fundraiser", "es": "Ofrecer organizar una colecta", "pt": "Oferecer ajudar a organizar uma vaquinha" }, "effects": { "karma": 9, "health": -4, "reputation": 3 } }
+    ]
+  },
+  {
+    "id": "rent_due",
+    "text": {
+      "en": "Rent is due today. You're broke. Someone offers a loan with abusive interest.",
+      "es": "El alquiler vence hoy. Estás corto. Te ofrecen un préstamo con intereses abusivos.",
+      "pt": "O aluguel vence hoje. Você está apertado. Um conhecido oferece 'emprestar' com juros abusivos."
+    },
+    "choices": [
+      { "text": { "en": "Refuse and scrape by", "es": "Rechazar e intentar arreglarte", "pt": "Recusar e tentar se virar" }, "effects": { "karma": 4, "health": -6 } },
+      { "text": { "en": "Take the loan", "es": "Aceptar el préstamo", "pt": "Aceitar o empréstimo" }, "effects": { "money": 25, "karma": -5, "flags": { "took_loan": true } } },
+      { "text": { "en": "Ask someone for help (humiliating)", "es": "Pedir ayuda (humillante)", "pt": "Pedir ajuda para alguém (humilhante)" }, "effects": { "karma": 6, "reputation": -2, "money": 10 } }
+    ]
+  },
+  {
+    "id": "loan_collect",
+    "text": {
+      "en": "The loan collector shows up. They want more than agreed.",
+      "es": "Aparece el cobrador. Quiere más de lo acordado.",
+      "pt": "O cobrador do empréstimo aparece. Ele quer mais do que o combinado."
+    },
+    "requirements": { "flagsAll": ["took_loan"] },
+    "choices": [
+      { "text": { "en": "Pay", "es": "Pagar", "pt": "Pagar" }, "effects": { "money": -20, "karma": 0 } },
+      { "text": { "en": "Threaten and refuse", "es": "Amenazar y no pagar", "pt": "Ameaçar e não pagar" }, "effects": { "karma": -12, "reputation": -3, "health": -8 } },
+      { "text": { "en": "Negotiate honestly", "es": "Negociar honestamente", "pt": "Negociar honestamente" }, "effects": { "karma": 6, "money": -10, "reputation": 1 } }
+    ]
+  },
+  {
+    "id": "charity_box",
+    "text": {
+      "en": "A donation box is open with no one watching.",
+      "es": "Una caja de donaciones está abierta y nadie mira.",
+      "pt": "Uma caixa de doações está aberta e sem ninguém olhando."
+    },
+    "choices": [
+      { "text": { "en": "Close it and warn someone", "es": "Cerrar y avisar", "pt": "Fechar e avisar" }, "effects": { "karma": 8, "reputation": 2 } },
+      { "text": { "en": "Take some", "es": "Tomar un poco", "pt": "Pegar um pouco" }, "effects": { "karma": -16, "money": 20 } },
+      { "text": { "en": "Ignore", "es": "Ignorar", "pt": "Ignorar" }, "effects": { "karma": -1 } }
+    ]
+  },
+  {
+    "id": "power_outage",
+    "text": {
+      "en": "Power goes out. Someone asks to borrow your flashlight to help a family with a baby.",
+      "es": "Se corta la luz. Te piden tu linterna para ayudar a una familia con un bebé.",
+      "pt": "Acabou a luz. Alguém te pede sua lanterna para ajudar uma família com bebê."
+    },
+    "choices": [
+      { "text": { "en": "Lend it", "es": "Prestar", "pt": "Emprestar" }, "effects": { "karma": 7, "health": -2, "flags": { "lent_lantern": true } } },
+      { "text": { "en": "Charge to lend it", "es": "Cobrar por prestarla", "pt": "Cobrar para emprestar" }, "effects": { "karma": -8, "money": 10 } },
+      { "text": { "en": "Refuse", "es": "Negarte", "pt": "Negar" }, "effects": { "karma": -3 } }
+    ]
+  },
+  {
+    "id": "lantern_return",
+    "text": {
+      "en": "The family returns the flashlight with a note: 'Thank you'. You feel ashamed you hesitated.",
+      "es": "La familia devuelve la linterna con una nota: 'Gracias'. Te avergüenza haber dudado.",
+      "pt": "A família devolve a lanterna e deixa um bilhete: 'Obrigado'. Você sente vergonha de ter hesitado."
+    },
+    "requirements": { "flagsAll": ["lent_lantern"] },
+    "choices": [
+      { "text": { "en": "Keep the note", "es": "Guardar la nota", "pt": "Guardar o bilhete" }, "effects": { "karma": 5, "reputation": 1 } },
+      { "text": { "en": "Tear it up", "es": "Romperla", "pt": "Rasgar" }, "effects": { "karma": -4 } },
+      { "text": { "en": "Buy batteries and leave them", "es": "Comprar pilas y dejarlas", "pt": "Comprar pilhas e deixar na porta deles" }, "effects": { "karma": 8, "money": -8, "reputation": 2 } }
+    ]
+  },
+  {
+    "id": "public_shaming",
+    "text": {
+      "en": "Someone is publicly humiliated for a small mistake. The crowd laughs.",
+      "es": "Humillan a alguien en público por un error pequeño. La gente se ríe.",
+      "pt": "Uma pessoa é humilhada em público por um erro pequeno. A multidão ri."
+    },
+    "choices": [
+      { "text": { "en": "Defend them", "es": "Defender a la persona", "pt": "Defender a pessoa" }, "effects": { "karma": 10, "reputation": 2, "health": -4 } },
+      { "text": { "en": "Laugh along", "es": "Reírte", "pt": "Rir junto" }, "effects": { "karma": -12, "reputation": -2 } },
+      { "text": { "en": "Pull them away", "es": "Alejarlo del lugar", "pt": "Puxar a pessoa para longe" }, "effects": { "karma": 7, "reputation": 1 } }
+    ]
+  },
+  {
+    "id": "stray_cat",
+    "text": {
+      "en": "A stray cat is injured near your door.",
+      "es": "Un gato callejero está herido cerca de tu puerta.",
+      "pt": "Um gato de rua está ferido perto da sua porta."
+    },
+    "choices": [
+      { "text": { "en": "Take it to the vet", "es": "Llevarlo al veterinario", "pt": "Levar ao veterinário" }, "effects": { "karma": 10, "money": -18, "reputation": 1 } },
+      { "text": { "en": "Give water and food", "es": "Dar agua y comida", "pt": "Dar água e alimento" }, "effects": { "karma": 6, "money": -4 } },
+      { "text": { "en": "Chase it away", "es": "Echarlo", "pt": "Expulsar" }, "effects": { "karma": -8 } }
+    ]
+  },
+  {
+    "id": "last_day_riot",
+    "text": {
+      "en": "A rumor spreads panic. People rush to loot stores.",
+      "es": "Un rumor provoca pánico. La gente corre a saquear tiendas.",
+      "pt": "Um boato espalha pânico. Pessoas correm para saquear lojas."
+    },
+    "requirements": { "minKarma": -999 },
+    "choices": [
+      { "text": { "en": "Help shopkeepers stay safe", "es": "Ayudar a los comerciantes a protegerse", "pt": "Ajudar comerciantes a se proteger" }, "effects": { "karma": 10, "health": -10, "reputation": 4 } },
+      { "text": { "en": "Take what you can", "es": "Tomar lo que puedas", "pt": "Pegar o que der" }, "effects": { "karma": -20, "money": 40, "reputation": -5 } },
+      { "text": { "en": "Hide at home", "es": "Esconderte en casa", "pt": "Se esconder em casa" }, "effects": { "karma": -3 } }
+    ]
+  }
+]
